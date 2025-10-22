@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questão 4</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css')}}">
+</head>
+<body>
+    <div class="centro">
+        <h1>Resultado da questão 4</h1>
+        <table>
+                <thead>
+                    <th>Nome</th>
+                    <th>Nota média</th>
+                </thead>
+                {% for linha in banco %}
+                <tr>
+                    <td>{{ linha['nome']}}</td>
+                    <td>{{ linha['nota_media']}}</td>
+                </tr>
+                {% endfor %}
+        </table>
+        <br>
+            <a href="{{ url_for('q5')}}" class="botao">Próximo</a>
+            <a href="{{ url_for('q3')}}" class="botao">Voltar</a>
+    </div>
+</body>
+</html>
